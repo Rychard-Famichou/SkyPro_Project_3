@@ -1,0 +1,77 @@
+[project]
+name = "skypro-project-3"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Rychard Famichou",email = "rychard.famichou@gmail.com"}
+]
+requires-python = "^3.12"
+dependencies = [
+    "psycopg2 (>=2.9.12,<3.0.0)",
+    "psycopg[binary] (>=3.3.4,<4.0.0)",
+    "pandas (>=3.0.2,<4.0.0)",
+    "sqlalchemy (>=2.0.49,<3.0.0)",
+    "requests (>=2.32)",
+    "types-requests (>=2.33.0.20260508,<3.0.0.0)"
+]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "flake8 (>=7.3.0,<8.0.0)",
+    "black (>=26.3.1,<27.0.0)",
+    "isort (>=8.0.1,<9.0.0)",
+    "mypy (>=2.0.0,<3.0.0)",
+    "pytest (>=9.0.3,<10.0.0)",
+    "pytest-cov (>=7.1.0,<8.0.0)",
+    "vcrpy (>=8.1.1,<9.0.0)",
+    "types-psycopg2 (>=2.9.21.20260508,<3.0.0.0)",
+    "pandas-stubs (>=3.0.0.260204,<4.0.0.0)"
+]
+
+[tool.poetry]
+package-mode = false
+
+[tool.black]
+line-length = 119
+target-version = ['py312']
+exclude = '''
+/(
+    \.git
+    | \.venv
+    | __pycache__
+)/
+'''
+
+[tool.isort]
+line_length = 119
+
+[tool.mypy]
+# Позволяет mypy правильно сопоставлять пути к модулям
+explicit_package_bases = true
+# Указываем mypy искать модули в папке src
+mypy_path = "src"
+python_version = "3.12"
+strict = true
+disallow_untyped_defs = true
+warn_return_any = true
+warn_unused_configs = true
+exclude = ["venv", ".venv"]
+
+[tool.pytest.ini_options]
+addopts = "--cov=src --cov-report=term-missing --cov-report=markdown"
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[[tool.mypy.overrides]]
+module = ["tests.*", "vcr.*"]
+ignore_missing_imports = true
+disallow_untyped_defs = false
+
+[tool.coverage.report]
+exclude_lines = [
+    "if __name__ == .__main__.:"
+]
